@@ -1,14 +1,18 @@
+
 plugins {
-    id 'fabric-loom' version '1.14-SNAPSHOT'
-    id 'maven-publish'
+    id 'net.fabricmc.fabric-loom' version '1.14-SNAPSHOT'
 }
 
-version = project.mod_version
-group = project.maven_group
+version = '1.0.0'
+group = 'dev.snowyore'
 
-base { archivesName = project.archives_base_name }
+base {
+    archivesName = 'SnowyAutoTrade'
+}
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -19,10 +23,11 @@ dependencies {
 
 processResources {
     inputs.property "version", project.version
-    filesMatching("fabric.mod.json") { expand "version": project.version }
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
 }
 
-java {
-    toolchain { languageVersion = JavaLanguageVersion.of(21) }
-    withSourcesJar()
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
 }
